@@ -1,0 +1,212 @@
+{
+  "name": "cabe-cursor",
+  "displayName": "CABE for Cursor (Beta)",
+  "description": "🧠 CABE (Beta) - Production-grade AI prompts for Cursor. Stop shipping prototype code with structured CABE analysis. FREE BETA VERSION - Help us improve!",
+  "version": "1.0.0-beta.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChrisB0-2/cabe-cursor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ChrisB0-2/cabe-cursor/issues"
+  },
+  "homepage": "https://github.com/ChrisB0-2/cabe-cursor#readme",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "publisher": "ChrisB0-2",
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "keywords": [
+    "ai",
+    "cursor",
+    "code-analysis",
+    "beta",
+    "cabe",
+    "production-ready"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cabe.reviewCode",
+        "title": "CABE: Review Code",
+        "icon": "$(search-view-icon)"
+      },
+      {
+        "command": "cabe.generateProject", 
+        "title": "CABE: Generate Project",
+        "icon": "$(add)"
+      },
+      {
+        "command": "cabe.feedback",
+        "title": "CABE: Send Feedback",
+        "icon": "$(feedback)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cabe.reviewCode",
+          "when": "editorHasSelection",
+          "group": "cabe@1"
+        },
+        {
+          "command": "cabe.generateProject",
+          "when": "!editorHasSelection",
+          "group": "cabe@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cabe.reviewCode",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cabe.generateProject"
+        },
+        {
+          "command": "cabe.feedback"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cabe.reviewCode",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "cabe.generateProject",
+        "key": "ctrl+shift+p",
+        "mac": "cmd+shift+p"
+      }
+    ],
+    "configuration": {
+      "title": "CABE for Cursor (Beta)",
+      "properties": {
+        "cabe.smartSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable smart bot selection based on code context (recommended)"
+        },
+        "cabe.defaultAgent": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "e",
+            "pa",
+            "t",
+            "securitybot",
+            "docsbot"
+          ],
+          "enumDescriptions": [
+            "Auto-select optimal bot based on context (recommended)",
+            "Engineering Bot - General code analysis and implementation",
+            "Project Architect Bot - System design and architecture",
+            "Tester Bot - Quality assurance and testing",
+            "Security Bot - Security analysis and hardening",
+            "Documentation Bot - Technical writing and documentation"
+          ],
+          "description": "Default CABE agent selection mode"
+        },
+        "cabe.defaultProjectAgent": {
+          "type": "string",
+          "default": "pa",
+          "enum": [
+            "pa",
+            "e"
+          ],
+          "enumDescriptions": [
+            "Project Architect Bot - System design and architecture",
+            "Engineering Bot - Implementation-focused project generation"
+          ],
+          "description": "Default CABE agent for project generation"
+        },
+        "cabe.showBotSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show bot selection confirmation dialog with override option"
+        },
+        "cabe.logBotSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Log bot selection decisions to VS Code console for debugging"
+        },
+        "cabe.showTokenCount": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show token count in prompt panel"
+        },
+        "cabe.cursorIntegration": {
+          "type": "string",
+          "default": "native",
+          "enum": [
+            "native",
+            "clipboard"
+          ],
+          "enumDescriptions": [
+            "Use Cursor's native AI chat system (recommended)",
+            "Copy prompts to clipboard for manual use"
+          ],
+          "description": "How to handle sending prompts to Cursor AI"
+        },
+        "cabe.betaMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable beta features and feedback collection"
+        },
+        "cabe.feedbackEnabled": {
+          "type": "boolean", 
+          "default": true,
+          "description": "Allow CABE to collect usage feedback to improve the product"
+        },
+        "cabe.betaNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show beta notifications and updates"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "clean": "rimraf dist out",
+    "rebuild": "npm run clean && npm run compile",
+    "prepackage": "npm run lint && npm run compile"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.99.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "copy-webpack-plugin": "^13.0.1",
+    "eslint": "^9.36.0",
+    "rimraf": "^5.0.0",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.102.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
